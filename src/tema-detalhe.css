@@ -1,0 +1,134 @@
+/* Empresas do Google Maps · tema da tela, parte 2 de 2 (detalhe, mensagem, diálogos, aviso rápido, telas médias e
+   celular). As variáveis e as regras de base estão em tema.css. Toda classe começa com "lgm-" (LGM-1.6). */
+
+/* ---------- Detalhe ---------- */
+.lgm-detalhe { min-height: 0; overflow-y: auto; outline: none; }
+.lgm-det-in { max-width: 680px; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; }
+.lgm-det-topo { display: flex; align-items: center; gap: 14px; }
+.lgm-det-topo .lgm-voltar { display: none; }
+.lgm-det-titulo { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.lgm-det-titulo h2 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+
+.lgm-dados { background: var(--suave); border-radius: var(--r-caixa); padding: 6px 18px; }
+.lgm-dados div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 9px 0; }
+.lgm-dados div + div { border-top: 1px solid var(--borda); }
+.lgm-dados dt { color: var(--tinta-2); font-size: 13.5px; }
+.lgm-dados dd { overflow-wrap: anywhere; }
+.lgm-dados .lgm-sem { color: var(--tinta-3); font-style: italic; }
+
+/* ---------- Mensagem que vai no WhatsApp ---------- */
+.lgm-bloco-msg { display: flex; flex-direction: column; gap: 10px; }
+.lgm-msg-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lgm-msg-cab h3 { font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.lgm-bloco-msg > .lgm-campo { max-width: 320px; }
+.lgm-bolha {
+  align-self: flex-start; max-width: 520px; padding: 12px 16px; border-radius: var(--r-caixa); border-bottom-left-radius: 6px;
+  background: var(--etq-bg); border: 1px solid var(--borda); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.lgm-editor {
+  display: flex; flex-direction: column; gap: 12px; max-width: 520px;
+  padding: 14px 16px; border: 1px solid var(--borda); border-radius: var(--r-caixa);
+}
+.lgm-acoes-lead { display: flex; flex-wrap: wrap; gap: 10px; }
+.lgm-btn.lgm-proxima { align-self: flex-start; margin-top: -8px; }
+.lgm-dica { font-size: 13px; color: var(--tinta-3); margin-top: -8px; }
+
+/* ---------- Passos numerados (detalhe vazio e importar) ---------- */
+.lgm-passos { list-style: decimal; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.lgm-passos li::marker { font-weight: 700; color: var(--acento); }
+.lgm-vazio.lgm-passos { max-width: 380px; margin: 0 auto; padding: 40px 24px 40px 48px; text-align: left; }
+
+/* ---------- Diálogos ---------- */
+.lgm-dialogo {
+  margin: auto; width: calc(100% - 32px); max-width: 480px; max-height: calc(100% - 32px); overflow-y: auto;
+  padding: 26px; border: 1px solid var(--borda); border-radius: var(--r-caixa); background: var(--painel); color: var(--tinta);
+  font: 400 var(--fs-body)/var(--lh-body) var(--fonte);
+  box-shadow: 0 24px 64px rgb(26 31 46 / .18);
+}
+.lgm-dialogo::backdrop { background: rgb(26 31 46 / .4); }
+.lgm-dialogo h2 { font-size: var(--fs-h2); font-weight: 700; margin-bottom: 10px; }
+.lgm-dialogo p, .lgm-dialogo .lgm-passos { color: var(--tinta-2); margin-bottom: 16px; }
+.lgm-dialogo .lgm-campo { margin-bottom: 14px; }
+.lgm-dialogo input[type="file"] { font-size: 13.5px; padding: 8px 0; }
+.lgm-dialogo input[type="file"]::file-selector-button {
+  height: 36px; padding: 0 14px; margin-right: 10px; border-radius: var(--r-pilula); border: 1px solid var(--borda);
+  background: var(--painel); font: inherit; font-weight: 600; cursor: pointer;
+}
+.lgm-erro-msg { color: var(--erro) !important; font-size: 13.5px; font-weight: 500; }
+.lgm-erro-msg:empty { display: none; }
+.lgm-acoes { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+/* ---------- Aviso rápido ---------- */
+.lgm-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px); max-width: calc(100% - 32px);
+  padding: 10px 18px; border-radius: var(--r-pilula); background: var(--tinta); color: #fff; font-size: 14px; font-weight: 500;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50;
+}
+.lgm-toast.lgm-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Telas médias ---------- */
+@media (max-width: 920px) {
+  .lgm-marca { margin-top: 0; }
+}
+@media (max-width: 1100px) {
+  .lgm-app { --lista-w: 340px; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .lgm-app { background: var(--painel); }
+  .lgm-shell { margin: 0; height: auto; min-height: 100vh; border: 0; border-radius: 0; box-shadow: 0 0 0 0 transparent; overflow: visible; }
+  .lgm-topo { padding: 14px 16px; gap: 12px; }
+  .lgm-busca-area { flex-basis: 100%; }
+  /* Busca recolhida no celular: a lista aparece logo; o botão do topo (T.novaBusca) abre o formulário */
+  .lgm-topo { align-items: center; }
+  .lgm-marca { flex: 1 1 0; min-width: 0; } /* base 0: o título quebra dentro da marca e o botão do topo fica na mesma linha */
+  .lgm-marca h1 { white-space: normal; }
+  .lgm-btn.lgm-so-celular { display: inline-flex; }
+  .lgm-shell:not(.lgm-busca-aberta) .lgm-busca-area { display: none; }
+  .lgm-faixa .lgm-icone { width: 44px; height: 44px; margin: -8px -10px -8px 0; }
+  .lgm-busca-form { flex-wrap: wrap; }
+  .lgm-c-termo, .lgm-c-cidade { flex: 1 1 100%; }
+  .lgm-c-qtd { flex: 1 1 0; }
+  .lgm-busca-form .lgm-btn { flex: 1 1 0; }
+  .lgm-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .lgm-faixa { padding: 10px 16px; }
+
+  .lgm-corpo { display: block; }
+  .lgm-lista { border-right: 0; }
+  .lgm-itens { overflow: visible; padding: 0 6px 16px; }
+  .lgm-item { min-height: 64px; }
+  .lgm-pilula, .lgm-btn.lgm-peq { height: 44px; }
+  .lgm-marcar-todas { min-height: 44px; }
+  .lgm-detalhe { display: none; overflow: visible; }
+
+  /* Detalhe aberto: a tela mostra só a empresa, com "Voltar" */
+  .lgm-shell.lgm-ver-detalhe .lgm-topo,
+  .lgm-shell.lgm-ver-detalhe .lgm-faixa,
+  .lgm-shell.lgm-ver-detalhe .lgm-lista { display: none; }
+  .lgm-shell.lgm-ver-detalhe .lgm-detalhe { display: block; }
+  .lgm-det-in { padding: 14px 16px 32px; gap: 18px; }
+  .lgm-det-topo .lgm-voltar { display: inline-grid; width: 44px; height: 44px; margin-left: -8px; }
+  .lgm-det-titulo h2 { font-size: 19px; }
+  .lgm-dados { padding: 4px 14px; }
+  .lgm-dados div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .lgm-acoes-lead .lgm-btn { flex: 1 1 100%; }
+  .lgm-btn.lgm-proxima { flex: none; align-self: stretch; } /* na coluna do detalhe, 1 1 100% achatava o botão */
+  .lgm-bloco-msg > .lgm-campo { max-width: none; }
+  .lgm-icone { width: 44px; height: 44px; }
+
+  /* REQ-001 (LGM-1.6): o título da mensagem e "Mudar a mensagem" ficam na mesma linha; o título quebra, o link não */
+  .lgm-msg-cab { flex-wrap: nowrap; align-items: center; }
+  .lgm-msg-cab h3 { flex: 1 1 auto; min-width: 0; }
+  .lgm-msg-cab .lgm-link { flex: 0 0 auto; white-space: nowrap; }
+  /* Lista vazia: os 3 passos aparecem embaixo da frase, como no detalhe do computador */
+  .lgm-corpo.lgm-sem-empresas .lgm-detalhe { display: block; }
+  .lgm-corpo.lgm-sem-empresas .lgm-lista .lgm-vazio { padding-bottom: 8px; }
+  .lgm-corpo.lgm-sem-empresas .lgm-vazio.lgm-passos { padding: 8px 24px 32px 48px; }
+  /* O aviso rápido sobe para o topo, na largura da tela: embaixo, ele cobria "Contatada ✓" e "Próxima empresa" */
+  .lgm-toast {
+    top: 12px; bottom: auto; left: 16px; right: 16px; max-width: none; text-align: center;
+    border-radius: var(--r-caixa); transform: translateY(-12px);
+  }
+  .lgm-toast.lgm-on { transform: translateY(0); }
+}
